@@ -1,0 +1,546 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --maroon: #6e1d36;
+    --maroon-deep: #4b1023;
+    --maroon-mid: #8f2d4b;
+    --blush: #e5b3be;
+    --blush-soft: #f3d7dd;
+    --rose-quartz: #ead0d6;
+    --surface-card: #f6e3e7;
+    --surface-alt: #edd2d8;
+    --ink: #2a141c;
+    --muted: #654550;
+    --shadow-pop: 0 14px 28px rgba(75, 16, 35, 0.24);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Latar belakang batik maroon & dusty blush */
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: var(--ink);
+    line-height: 1.7;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--rose-quartz);
+    background-image:
+        radial-gradient(circle at 12% 12%, rgba(110, 29, 54, 0.16), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(229, 179, 190, 0.45), transparent 38%),
+        radial-gradient(circle at 50% 95%, rgba(75, 16, 35, 0.14), transparent 45%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none'%3E%3Cpath d='M0 60 Q30 20 60 60 T120 60' stroke='%236e1d36' stroke-opacity='0.15' stroke-width='2'/%3E%3Cpath d='M0 60 Q30 100 60 60 T120 60' stroke='%23b56b7d' stroke-opacity='0.22' stroke-width='1.5'/%3E%3Ccircle cx='60' cy='60' r='22' stroke='%236e1d36' stroke-opacity='0.13' stroke-width='1.8'/%3E%3Ccircle cx='60' cy='60' r='10' fill='%23e5b3be' fill-opacity='0.24'/%3E%3Cpath d='M60 14 C68 28 68 38 60 46 C52 38 52 28 60 14 Z' fill='%236e1d36' fill-opacity='0.12'/%3E%3Cpath d='M60 106 C68 92 68 82 60 74 C52 82 52 92 60 106 Z' fill='%236e1d36' fill-opacity='0.12'/%3E%3Cpath d='M14 60 C28 52 38 52 46 60 C38 68 28 68 14 60 Z' fill='%23b56b7d' fill-opacity='0.20'/%3E%3Cpath d='M106 60 C92 52 82 52 74 60 C82 68 92 68 106 60 Z' fill='%23b56b7d' fill-opacity='0.20'/%3E%3Cpath d='M0 0 L20 20 M120 0 L100 20 M0 120 L20 100 M120 120 L100 100' stroke='%234b1023' stroke-opacity='0.12' stroke-width='1.6'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* ==================== NAVIGASI PILL ==================== */
+.nav-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 16px 14px;
+    background: rgba(234, 208, 214, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 3px solid var(--blush);
+    box-shadow: 0 8px 24px rgba(75, 16, 35, 0.16);
+}
+
+.site-nav,
+.nav-pills {
+    max-width: 980px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.nav-pill {
+    text-decoration: none;
+    color: var(--blush-soft);
+    font-weight: 700;
+    font-size: 0.96rem;
+    letter-spacing: 0.3px;
+    padding: 11px 26px;
+    border-radius: 999px;
+    background: linear-gradient(95deg, var(--maroon-mid) 0%, var(--maroon) 100%);
+    box-shadow: 0 6px 16px rgba(75, 16, 35, 0.25), inset 0 2px 0 rgba(243, 215, 221, 0.25);
+    border: 2px solid var(--blush);
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, filter 0.25s ease;
+}
+
+.nav-pill:hover {
+    transform: translateY(-5px) scale(1.04);
+    box-shadow: 0 14px 26px rgba(75, 16, 35, 0.36);
+    filter: brightness(1.06);
+}
+
+.nav-pill:active {
+    transform: translateY(1px) scale(0.98);
+}
+
+.nav-pill:focus-visible {
+    outline: 3px solid var(--maroon-deep);
+    outline-offset: 3px;
+}
+
+.nav-pill.active,
+.nav-pill[aria-current="page"] {
+    background: linear-gradient(95deg, var(--maroon-deep) 0%, var(--maroon-mid) 100%);
+    color: #ffffff;
+    box-shadow: 0 10px 22px rgba(75, 16, 35, 0.4), 0 0 0 3px rgba(110, 29, 54, 0.35);
+    transform: translateY(-2px);
+}
+
+/* ==================== CONTAINER & MAIN ==================== */
+main,
+.container {
+    max-width: 1020px;
+    width: 92%;
+    margin: 34px auto 60px;
+    flex: 1;
+}
+
+/* ==================== HERO + FRAME GAMBAR ==================== */
+.hero-box {
+    background: linear-gradient(135deg, var(--maroon-deep) 0%, var(--maroon) 65%, #9d415c 100%);
+    border-radius: 30px;
+    padding: 38px 34px;
+    display: flex;
+    align-items: center;
+    gap: 36px;
+    border: 4px solid var(--blush);
+    box-shadow: 0 18px 36px rgba(75, 16, 35, 0.3);
+    margin-bottom: 30px;
+}
+
+.frame-outer {
+    flex-shrink: 0;
+    padding: 12px;
+    border-radius: 30px;
+    background: linear-gradient(145deg, var(--blush-soft), var(--blush), var(--maroon-mid));
+    box-shadow: 0 14px 28px rgba(42, 20, 28, 0.35);
+}
+
+.frame-inner {
+    padding: 6px;
+    border-radius: 22px;
+    background: var(--surface-card);
+    border: 3px dashed var(--maroon);
+}
+
+.profile-img {
+    width: 190px;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 16px;
+    display: block;
+}
+
+.hero-chip {
+    display: inline-block;
+    background: var(--blush-soft);
+    color: var(--maroon-deep);
+    font-weight: 800;
+    font-size: 0.8rem;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+}
+
+.hero-box h1 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 2.15rem;
+    color: var(--blush-soft);
+    text-shadow: 0 3px 10px rgba(42, 20, 28, 0.4);
+    line-height: 1.18;
+    margin-bottom: 8px;
+}
+
+.hero-sub {
+    color: var(--blush);
+    font-weight: 600;
+    font-size: 1.05rem;
+    margin-bottom: 20px;
+}
+
+/* ==================== TAJUK HALAMAN ==================== */
+.page-banner {
+    text-align: center;
+    background: linear-gradient(135deg, var(--surface-card) 0%, var(--surface-alt) 100%);
+    border: 3px solid var(--blush);
+    border-radius: 26px;
+    padding: 26px 20px;
+    margin-bottom: 30px;
+    box-shadow: 0 10px 24px rgba(75, 16, 35, 0.16);
+}
+
+.page-banner h1 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 2.35rem;
+    color: var(--maroon-deep);
+}
+
+.page-banner p {
+    color: var(--muted);
+    font-weight: 500;
+}
+
+/* ==================== GRID & KAD ==================== */
+.card-grid,
+.grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+.full {
+    grid-column: 1 / -1;
+}
+
+.card {
+    background: var(--surface-card);
+    border-radius: 24px;
+    padding: 28px;
+    border: 3px solid var(--blush);
+    box-shadow: 0 10px 24px rgba(75, 16, 35, 0.14);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-pop);
+    border-color: var(--maroon-mid);
+}
+
+.card h2,
+.card h3 {
+    font-family: 'Fredoka', sans-serif;
+    color: var(--maroon-deep);
+    font-size: 1.45rem;
+    margin-bottom: 10px;
+}
+
+mark {
+    background: linear-gradient(90deg, var(--blush), var(--blush-soft));
+    color: var(--maroon-deep);
+    padding: 2px 8px;
+    border-radius: 8px;
+    font-weight: 700;
+}
+
+/* ==================== BUTANG AKSI ==================== */
+.btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.btn {
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.95rem;
+    padding: 12px 24px;
+    border-radius: 999px;
+    border: 2px solid var(--blush);
+    cursor: pointer;
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 20px rgba(75, 16, 35, 0.28);
+}
+
+.btn:focus-visible {
+    outline: 3px solid var(--maroon-deep);
+    outline-offset: 3px;
+}
+
+.btn-white {
+    background: var(--blush-soft);
+    color: var(--maroon-deep);
+}
+
+.btn-coral {
+    background: linear-gradient(95deg, var(--maroon-deep), var(--maroon-mid));
+    color: var(--blush-soft);
+}
+
+/* ==================== QUOTE ==================== */
+.quote-box {
+    background: linear-gradient(120deg, var(--maroon-deep) 0%, var(--maroon) 65%, #9d415c 100%);
+    border: 3px solid var(--blush);
+    border-radius: 24px;
+    padding: 28px;
+    text-align: center;
+    box-shadow: 0 12px 26px rgba(75, 16, 35, 0.24);
+}
+
+.quote-box q {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.45rem;
+    color: var(--blush-soft);
+    display: block;
+    margin-bottom: 6px;
+}
+
+.quote-box p {
+    color: var(--blush);
+}
+
+/* ==================== BADGES, PROGRESS & FORM ==================== */
+.pill {
+    display: inline-block;
+    background: linear-gradient(90deg, var(--maroon-deep), var(--maroon-mid));
+    color: var(--blush-soft);
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 5px 14px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+}
+
+.skill-item {
+    margin-bottom: 16px;
+}
+
+.skill-label {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 6px;
+}
+
+.bar {
+    height: 12px;
+    background: var(--surface-alt);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.bar > span {
+    display: block;
+    height: 100%;
+    background: linear-gradient(90deg, var(--maroon-deep), var(--maroon-mid), var(--blush));
+    border-radius: 999px;
+}
+
+.field {
+    margin-bottom: 14px;
+}
+
+.field label {
+    display: block;
+    font-weight: 700;
+    color: var(--maroon-deep);
+    margin-bottom: 5px;
+}
+
+.field input,
+.field textarea {
+    width: 100%;
+    padding: 11px 14px;
+    border-radius: 14px;
+    border: 2px solid var(--blush);
+    background: var(--blush-soft);
+    color: var(--ink);
+    font-family: inherit;
+}
+
+/* ==================== JADUAL & SWEET MEMORY ==================== */
+.table-wrap {
+    overflow-x: auto;
+    border-radius: 14px;
+    border: 2px solid var(--maroon);
+    background: var(--surface-card);
+}
+
+table.campus-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 620px;
+}
+
+table.campus-table caption {
+    caption-side: top;
+    text-align: left;
+    font-weight: 700;
+    color: var(--maroon-deep);
+    padding: 12px 14px;
+    background: var(--surface-alt);
+    border-bottom: 2px solid var(--blush);
+}
+
+table.campus-table th,
+table.campus-table td {
+    border: 1.5px solid #cfa3ae;
+    padding: 10px 12px;
+    text-align: left;
+    vertical-align: middle;
+}
+
+table.campus-table thead th {
+    background: var(--maroon);
+    color: var(--blush-soft);
+    font-weight: 700;
+}
+
+table.campus-table tbody th {
+    background: var(--surface-alt);
+    color: var(--maroon-deep);
+    white-space: nowrap;
+}
+
+table.campus-table tbody tr:nth-child(even) td {
+    background: var(--blush-soft);
+}
+
+table.campus-table td.break-cell {
+    text-align: center;
+    font-weight: 700;
+    background: var(--blush);
+    color: var(--maroon-deep);
+}
+
+.memory-wrap {
+    margin-top: 22px;
+    border-radius: 18px;
+}
+
+.memory-table {
+    min-width: 100%;
+}
+
+.memory-cell {
+    text-align: center;
+    padding: 20px;
+    background: var(--blush-soft);
+}
+
+.campus-figure {
+    margin: 0;
+    text-align: center;
+}
+
+.campus-photo {
+    display: block;
+    margin: 0 auto;
+    width: 100%;
+    max-width: 420px;
+    max-height: 360px;
+    object-fit: cover;
+    border-radius: 16px;
+    border: 3px solid var(--maroon-mid);
+}
+
+.campus-figure figcaption {
+    margin-top: 10px;
+    font-size: 0.92rem;
+    color: var(--muted);
+    font-weight: 600;
+}
+
+/* ==================== FOOTER ==================== */
+footer {
+    background: linear-gradient(90deg, var(--maroon-deep), var(--maroon));
+    color: var(--blush-soft);
+    text-align: center;
+    padding: 18px;
+    font-weight: 700;
+    border-top: 3px solid var(--blush);
+}
+
+@media (max-width: 768px) {
+    .hero-box {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .btn-row {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 600px) {
+    main,
+    .container {
+        padding: 12px;
+        width: 96%;
+        margin: 16px auto 36px;
+    }
+
+    .nav-header {
+        padding: 10px 8px;
+    }
+
+    .site-nav,
+    .nav-pills {
+        flex-direction: row;
+        gap: 6px;
+    }
+
+    .nav-pill {
+        padding: 7px 12px;
+        font-size: 0.8rem;
+    }
+
+    .hero-box {
+        padding: 22px 18px;
+        gap: 18px;
+        border-radius: 22px;
+    }
+
+    .profile-img {
+        width: 130px;
+        height: 130px;
+    }
+
+    .hero-box h1,
+    .page-banner h1 {
+        font-size: 1.55rem;
+    }
+
+    .hero-sub {
+        font-size: 0.92rem;
+    }
+
+    .card {
+        padding: 18px;
+        border-radius: 18px;
+    }
+
+    .card h2,
+    .card h3 {
+        font-size: 1.2rem;
+    }
+
+    .btn {
+        padding: 9px 16px;
+        font-size: 0.85rem;
+    }
+
+    .quote-box {
+        padding: 20px 16px;
+    }
+
+    .quote-box q {
+        font-size: 1.15rem;
+    }
+
+    .card-grid,
+    .grid-2 {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+}
